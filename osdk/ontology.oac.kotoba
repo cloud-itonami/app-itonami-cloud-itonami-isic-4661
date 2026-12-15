@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-4661
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.fuelwholesaledepotoperations.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-4661")
+  (:iri-base "https://itonami.cloud/ns/fuel-wholesale-depot-operations#")
+
+  (class :fuel-wholesale-depot-operations/FuelShipmentRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:fuel-wholesale-depot-operations/DomainGovernedArtifact])
+    (:primary-key :fuel-wholesale-depot-operations/entityId)
+    (:required [:fuel-wholesale-depot-operations/entityId :fuel-wholesale-depot-operations/productType :fuel-wholesale-depot-operations/volumeLitres :fuel-wholesale-depot-operations/direction :fuel-wholesale-depot-operations/loggedAt])
+    (:invariant "Must not assert tank/pipeline-safety authority, fuel-transfer control authority, or hazmat-storage-safety-clearance authority.")
+    (:meaning "LLM advisor that coordinates back-office fuel-wholesale-depot operations coordination"))
+
+  (class :fuel-wholesale-depot-operations/TankerDeliverySchedule
+    (:extends [:kotoba/Resource])
+    (:implements [:fuel-wholesale-depot-operations/DomainGovernedArtifact])
+    (:primary-key :fuel-wholesale-depot-operations/entityId)
+    (:required [:fuel-wholesale-depot-operations/entityId :fuel-wholesale-depot-operations/scheduledDate :fuel-wholesale-depot-operations/carrierId :fuel-wholesale-depot-operations/status :fuel-wholesale-depot-operations/isUrgent])
+    (:invariant "Governor transitions must be recorded in the append-only audit ledger before state mutation.")
+    (:meaning "Independent Governor implementing a langgraph-clj StateGraph for depot phase management"))
+
+  (class :fuel-wholesale-depot-operations/DepotInventoryLevel
+    (:extends [:kotoba/Resource])
+    (:implements [:fuel-wholesale-depot-operations/DomainGovernedArtifact])
+    (:primary-key :fuel-wholesale-depot-operations/entityId)
+    (:required [:fuel-wholesale-depot-operations/entityId :fuel-wholesale-depot-operations/tankId :fuel-wholesale-depot-operations/currentVolume :fuel-wholesale-depot-operations/capacityVolume :fuel-wholesale-depot-operations/snapshotAt])
+    (:invariant "Records are never modified or deleted once written; only new entries are appended.")
+    (:meaning "Immutable, append-only record of all depot operations events"))
+
+  (class :fuel-wholesale-depot-operations/SafetyConcernFlag
+    (:extends [:kotoba/Resource])
+    (:implements [:fuel-wholesale-depot-operations/DomainGovernedArtifact])
+    (:primary-key :fuel-wholesale-depot-operations/entityId)
+    (:required [:fuel-wholesale-depot-operations/entityId :fuel-wholesale-depot-operations/severity :fuel-wholesale-depot-operations/description :fuel-wholesale-depot-operations/raisedAt :fuel-wholesale-depot-operations/isResolved])
+    (:invariant "All operations must be attributable to a verified licensed operator identity.")
+    (:meaning "Identity of the licensed operator running the depot"))
+
+  (class :fuel-wholesale-depot-operations/SupplierProcurementOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:fuel-wholesale-depot-operations/DomainGovernedArtifact])
+    (:primary-key :fuel-wholesale-depot-operations/entityId)
+    (:required [:fuel-wholesale-depot-operations/entityId :fuel-wholesale-depot-operations/supplierId :fuel-wholesale-depot-operations/orderedVolume :fuel-wholesale-depot-operations/orderDate :fuel-wholesale-depot-operations/isFulfilled])
+    (:invariant "Product types must conform to the ISIC Rev.4 4661 classification boundaries.")
+    (:meaning "Classification taxonomy for solid, liquid, and gaseous fuel products per ISIC Rev.4 4661"))
+
+  (class :fuel-wholesale-depot-operations/DepotOperatingPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:fuel-wholesale-depot-operations/DomainGovernedArtifact])
+    (:primary-key :fuel-wholesale-depot-operations/entityId)
+    (:required [:fuel-wholesale-depot-operations/entityId :fuel-wholesale-depot-operations/phaseName :fuel-wholesale-depot-operations/enteredAt :fuel-wholesale-depot-operations/isActive :fuel-wholesale-depot-operations/governorNodeId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A phase in the depot's operational lifecycle managed by the Governor StateGraph."))
+
+  (relation :fuel-wholesale-depot-operations/shipmentBelongsToPhase
+    (:from :fuel-wholesale-depot-operations/FuelShipmentRecord)
+    (:to :fuel-wholesale-depot-operations/DepotOperatingPhase)
+    (:foreign-key :fuel-wholesale-depot-operations/entityId))
+
+  (relation :fuel-wholesale-depot-operations/deliveryScheduleForTank
+    (:from :fuel-wholesale-depot-operations/TankerDeliverySchedule)
+    (:to :fuel-wholesale-depot-operations/DepotInventoryLevel)
+    (:foreign-key :fuel-wholesale-depot-operations/entityId))
+
+  (relation :fuel-wholesale-depot-operations/safetyConcernRaisedDuringPhase
+    (:from :fuel-wholesale-depot-operations/SafetyConcernFlag)
+    (:to :fuel-wholesale-depot-operations/DepotOperatingPhase)
+    (:foreign-key :fuel-wholesale-depot-operations/entityId))
+
+  (relation :fuel-wholesale-depot-operations/procurementOrderFillsTank
+    (:from :fuel-wholesale-depot-operations/SupplierProcurementOrder)
+    (:to :fuel-wholesale-depot-operations/DepotInventoryLevel)
+    (:foreign-key :fuel-wholesale-depot-operations/entityId))
+
+  (relation :fuel-wholesale-depot-operations/deliveryScheduleCarriesShipment
+    (:from :fuel-wholesale-depot-operations/TankerDeliverySchedule)
+    (:to :fuel-wholesale-depot-operations/FuelShipmentRecord)
+    (:foreign-key :fuel-wholesale-depot-operations/entityId))
+
+  (action :fuel-wholesale-depot-operations/log-shipment-record
+    (:target :fuel-wholesale-depot-operations/FuelShipmentRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends a new fuel receipt or dispatch record to the audit ledger."))
+
+  (action :fuel-wholesale-depot-operations/schedule-tanker-delivery
+    (:target :fuel-wholesale-depot-operations/TankerDeliverySchedule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates or updates a tanker-truck or pipeline delivery schedule entry."))
+
+  (action :fuel-wholesale-depot-operations/flag-safety-concern
+    (:target :fuel-wholesale-depot-operations/SafetyConcernFlag)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Raises a new safety concern flag for review by the licensed operator."))
+
+  (action :fuel-wholesale-depot-operations/place-procurement-order
+    (:target :fuel-wholesale-depot-operations/SupplierProcurementOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a new procurement order with a fuel supplier for depot restocking."))
+
+  (action :fuel-wholesale-depot-operations/transition-depot-phase
+    (:target :fuel-wholesale-depot-operations/DepotOperatingPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Advances the depot to a new operating phase via the Governor StateGraph."))
+
+  (action :fuel-wholesale-depot-operations/resolve-safety-concern
+    (:target :fuel-wholesale-depot-operations/SafetyConcernFlag)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a previously raised safety concern as resolved."))
+
+)
