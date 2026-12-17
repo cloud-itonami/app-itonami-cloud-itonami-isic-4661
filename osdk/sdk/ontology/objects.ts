@@ -1,6 +1,6 @@
-export { DepotInventoryLevel } from './objects/DepotInventoryLevel.js';
-export { DepotOperatingPhase } from './objects/DepotOperatingPhase.js';
-export { FuelShipmentRecord } from './objects/FuelShipmentRecord.js';
-export { SafetyConcernFlag } from './objects/SafetyConcernFlag.js';
-export { SupplierProcurementOrder } from './objects/SupplierProcurementOrder.js';
-export { TankerDeliverySchedule } from './objects/TankerDeliverySchedule.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isic4661ConceptNode } from './objects/Isic4661ConceptNode.js';
+export { Isic4661CrosswalkEdge } from './objects/Isic4661CrosswalkEdge.js';
+export { Isic4661Receipt } from './objects/Isic4661Receipt.js';
+export { Isic4661SchemeEntry } from './objects/Isic4661SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';

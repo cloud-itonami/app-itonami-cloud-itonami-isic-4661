@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-4661" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-466-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.fuelwholesaledepotoperations" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic4661" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic4661" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Fuel Depot Operations Ontology" as const;
-export const ONTOLOGY_SUMMARY = "An ontology for ISIC Rev.4 4661 fuel-wholesale-depot back-office operations coordination covering receipt, dispatch, inventory, scheduling, safety flagging, and supplier procurement." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/fuel-wholesale-depot-operations-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-4661 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-4661: cloud-itonami-isic-4661: Wholesale of solid, liquid and gaseous fuels and related products" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic4661ToRepositoryAnchor",
+    "fromObject": "Isic4661SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic4661ToCanonicalParent",
+    "fromObject": "Isic4661SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 10 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-4661-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "FuelShipmentRecord": "entityId",
-  "TankerDeliverySchedule": "entityId",
-  "DepotInventoryLevel": "entityId",
-  "SafetyConcernFlag": "entityId",
-  "SupplierProcurementOrder": "entityId",
-  "DepotOperatingPhase": "entityId"
+  "Isic4661SchemeEntry": "schemeEntryId",
+  "Isic4661ConceptNode": "conceptNodeId",
+  "Isic4661CrosswalkEdge": "crosswalkEdgeId",
+  "Isic4661Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "log-shipment-record": {
-    "objectType": "FuelShipmentRecord",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic4661SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "schedule-tanker-delivery": {
-    "objectType": "TankerDeliverySchedule",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isic4661ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "flag-safety-concern": {
-    "objectType": "SafetyConcernFlag",
-    "primaryKey": "entityId"
-  },
-  "place-procurement-order": {
-    "objectType": "SupplierProcurementOrder",
-    "primaryKey": "entityId"
-  },
-  "transition-depot-phase": {
-    "objectType": "DepotOperatingPhase",
-    "primaryKey": "entityId"
-  },
-  "resolve-safety-concern": {
-    "objectType": "SafetyConcernFlag",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic4661CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
