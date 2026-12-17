@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DepotInventoryLevel } from './DepotInventoryLevel.js';
-import type { FuelShipmentRecord } from './FuelShipmentRecord.js';
+import type { Isic4661SchemeEntry } from './Isic4661SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,32 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace TankerDeliverySchedule {
+export namespace Isic4661Receipt {
   export type PropertyKeys =
-    | 'carrierId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isUrgent'
-    | 'scheduledDate'
-    | 'status'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly deliveries: DepotInventoryLevel.ObjectSet;
-    readonly schedules: FuelShipmentRecord.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic4661SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CarrierId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly carrierId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,12 +58,6 @@ export namespace TankerDeliverySchedule {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -75,21 +70,39 @@ export namespace TankerDeliverySchedule {
     /**
      *   property status: active
      *
-     *   display name: 'IsUrgent'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isUrgent: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledDate'
+     *   display name: 'ReceiptId'
      */
-    readonly scheduledDate: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -102,38 +115,44 @@ export namespace TankerDeliverySchedule {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<TankerDeliverySchedule, TankerDeliverySchedule.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic4661Receipt, Isic4661Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TankerDeliverySchedule.Props = keyof TankerDeliverySchedule.Props,
-  > = $Osdk.Instance<TankerDeliverySchedule, OPTIONS, K>;
+    K extends keyof Isic4661Receipt.Props = keyof Isic4661Receipt.Props,
+  > = $Osdk.Instance<Isic4661Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TankerDeliverySchedule.Props = keyof TankerDeliverySchedule.Props,
+    K extends keyof Isic4661Receipt.Props = keyof Isic4661Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface TankerDeliverySchedule extends $ObjectTypeDefinition {
+export interface Isic4661Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'TankerDeliverySchedule';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic4661Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: TankerDeliverySchedule.ObjectSet;
-    props: TankerDeliverySchedule.Props;
-    linksType: TankerDeliverySchedule.Links;
-    strictProps: TankerDeliverySchedule.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'TankerDeliverySchedule';
-    description: 'A scheduled tanker-truck or pipeline delivery operation to or from the depot.';
-    displayName: 'Tanker Delivery Schedule';
+    objectSet: Isic4661Receipt.ObjectSet;
+    props: Isic4661Receipt.Props;
+    linksType: Isic4661Receipt.Links;
+    strictProps: Isic4661Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic4661Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-4661.';
+    displayName: 'ISIC-4661 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -141,25 +160,24 @@ export interface TankerDeliverySchedule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      deliveries: $ObjectMetadata.Link<DepotInventoryLevel, true>;
-      schedules: $ObjectMetadata.Link<FuelShipmentRecord, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic4661SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CarrierId'
+       *   display name: 'CanonicalTargetId'
        */
-      carrierId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -175,12 +193,6 @@ export interface TankerDeliverySchedule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -193,21 +205,39 @@ export interface TankerDeliverySchedule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsUrgent'
+       *   display name: 'OntologyVerificationState'
        */
-      isUrgent: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledDate'
+       *   display name: 'ReceiptId'
        */
-      scheduledDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'RepositoryAnchorId'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,22 +250,28 @@ export interface TankerDeliverySchedule extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.TankerDeliverySchedule';
+    rid: 'ri.Isic4661Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const TankerDeliverySchedule = {
+export const Isic4661Receipt = {
   type: 'object',
-  apiName: 'TankerDeliverySchedule',
+  apiName: 'Isic4661Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.TankerDeliverySchedule',
+    rid: 'ri.Isic4661Receipt',
   },
-} satisfies TankerDeliverySchedule & { internalDoNotUseMetadata: { rid: string } } as TankerDeliverySchedule;
+} satisfies Isic4661Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic4661Receipt;
